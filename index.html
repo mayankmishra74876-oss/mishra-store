@@ -3,324 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mishra General Store — Fresh Grocery Delivered in 15 Mins | Janipur, Sitamarhi</title>
-  <!-- Tailwind CSS CDN -->
+  <title>Mishra General Store • Janipur, Sitamarhi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            fresh: {
-              50: '#F0FDF4',
-              100: '#DCFCE7',
-              200: '#BBF7D0',
-              500: '#22C55E',
-              600: '#16803C',
-              700: '#15803D',
-              800: '#14532D',
-            },
-            surface: '#F5F6F8',
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #FFFFFF;
-      color: #111827;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .fade-in {
-      animation: fadeIn 0.22s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .slide-in-right {
-      animation: slideInRight 0.25s ease-out;
-    }
-    @keyframes slideInRight {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
-    }
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F5F6F8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-[#111827] antialiased">
+<body class="text-gray-900 pb-28 md:pb-10">
 
-  <!-- ==================== STICKY RESPONSIVE TOP NAVIGATION BAR ==================== -->
-  <!-- STRICTLY NO TOP PROFILE AVATAR OR PROFILE ICON -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Main Header Row -->
-      <div class="flex items-center justify-between gap-3 py-3">
-        <!-- Left: Brand + Location Pill -->
-        <div class="flex items-center gap-3 min-w-0">
-          <button onclick="switchPage('home')" class="w-10 h-10 rounded-xl bg-fresh-600 text-white flex items-center justify-center shadow-sm flex-shrink-0 hover:bg-fresh-700 transition" aria-label="Mishra General Store Home">
-            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-          </button>
+  <!-- Header (No Top Profile Icon) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+          <div class="w-10 h-10 rounded-xl bg-[#16803C] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1-5h16l1 5M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M9 20V13h6v7"/></svg>
+          </div>
           <div class="min-w-0">
-            <button onclick="switchPage('home')" class="block text-left">
-              <h1 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-fresh-600 leading-tight truncate">
-                MISHRA GENERAL STORE
-              </h1>
-            </button>
-            <button onclick="switchPage('account')" class="inline-flex items-center gap-1 mt-0.5 bg-fresh-100 text-fresh-700 text-[11px] font-bold px-2 py-0.5 rounded-full hover:bg-fresh-200/70 transition max-w-full">
-              <i data-lucide="map-pin" class="w-3 h-3 flex-shrink-0"></i>
-              <span class="truncate">Janipur, Sitamarhi • 15 mins</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Center: Search Bar (Desktop & Tablet) -->
-        <div class="hidden md:flex flex-1 max-w-xl mx-4">
-          <div class="w-full relative flex items-center bg-surface rounded-2xl border border-gray-200/80 focus-within:border-fresh-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-fresh-100 transition">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 ml-3.5 flex-shrink-0"></i>
-            <input
-              id="desktop-search-input"
-              type="text"
-              placeholder="Search 'Basmati Rice', 'Atta', 'Maggi'..."
-              class="w-full bg-transparent text-sm text-[#111827] placeholder-gray-400 px-3 py-2.5 focus:outline-none"
-            />
-            <button onclick="clearSearch()" id="desktop-clear-search" class="hidden text-gray-400 hover:text-gray-600 px-1.5" aria-label="Clear search">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <div class="h-5 w-px bg-gray-300"></div>
-            <button onclick="triggerVoiceSearch()" class="px-3 py-2 text-fresh-600 hover:text-fresh-700" aria-label="Voice search">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: Desktop Nav Links + Wishlist + Notifications + Green Cart Pill -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <!-- Desktop Nav Links -->
-          <nav class="hidden lg:flex items-center gap-1 mr-1">
-            <button onclick="switchPage('home')" data-nav="home" class="desktop-nav-btn px-3 py-2 rounded-xl text-sm font-bold text-fresh-600 bg-fresh-50 transition">Home</button>
-            <button onclick="switchPage('categories')" data-nav="categories" class="desktop-nav-btn px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-fresh-600 hover:bg-surface transition">Categories</button>
-            <button onclick="switchPage('orders')" data-nav="orders" class="desktop-nav-btn px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-fresh-600 hover:bg-surface transition">Orders</button>
-            <button onclick="switchPage('account')" data-nav="account" class="desktop-nav-btn px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-fresh-600 hover:bg-surface transition">Account</button>
-          </nav>
-
-          <!-- Wishlist Icon -->
-          <button onclick="openWishlistModal()" class="relative w-10 h-10 rounded-full bg-surface hover:bg-gray-200/80 flex items-center justify-center text-gray-700 transition" aria-label="Wishlist">
-            <i data-lucide="heart" class="w-[18px] h-[18px]"></i>
-            <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">0</span>
-          </button>
-
-          <!-- Notifications Icon -->
-          <button onclick="openModal('notifications-modal')" class="relative w-10 h-10 rounded-full bg-surface hover:bg-gray-200/80 flex items-center justify-center text-gray-700 transition" aria-label="Notifications">
-            <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
-            <span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">2</span>
-          </button>
-
-          <!-- Green Cart Pill Button (Desktop & Tablet) -->
-          <button onclick="openCartDrawer()" class="hidden sm:flex items-center gap-2.5 bg-fresh-600 hover:bg-fresh-700 text-white px-4 py-2.5 rounded-2xl shadow-sm shadow-fresh-600/20 transition">
-            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-            <div class="text-left leading-tight">
-              <span id="header-cart-count" class="block text-[10px] font-bold text-fresh-100 uppercase">0 items</span>
-              <span id="header-cart-total" class="block text-xs font-extrabold">₹0</span>
+            <h1 class="font-extrabold text-[#16803C] text-sm sm:text-base tracking-tight truncate">MISHRA GENERAL STORE</h1>
+            <div class="flex items-center gap-1.5 text-xs text-gray-600">
+              <span class="bg-green-50 text-[#16803C] font-semibold px-2 py-0.5 rounded-full">Janipur, Sitamarhi • 15 mins</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-600">
+          <button onclick="switchTab('home')" class="nav-desktop hover:text-[#16803C]" data-tab="home">Home</button>
+          <button onclick="switchTab('categories')" class="nav-desktop hover:text-[#16803C]" data-tab="categories">Categories</button>
+          <button onclick="switchTab('orders')" class="nav-desktop hover:text-[#16803C]" data-tab="orders">Orders</button>
+          <button onclick="switchTab('account')" class="nav-desktop hover:text-[#16803C]" data-tab="account">Account</button>
+        </nav>
+
+        <!-- Right Actions (Wishlist, Notifications, Desktop Cart) -->
+        <div class="flex items-center gap-2">
+          <button onclick="openModal('wishlistModal')" class="relative w-10 h-10 rounded-full bg-[#F5F6F8] hover:bg-green-50 flex items-center justify-center text-gray-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span id="wishBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+          </button>
+          <button onclick="openModal('notifModal')" class="relative w-10 h-10 rounded-full bg-[#F5F6F8] hover:bg-green-50 flex items-center justify-center text-gray-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+          </button>
+          <button onclick="openCart()" class="hidden md:flex items-center gap-2 bg-[#16803C] hover:bg-green-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span id="desktopCartText">Cart (0)</span>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Search Bar (visible < md) -->
-      <div class="md:hidden pb-2.5">
-        <div class="w-full relative flex items-center bg-surface rounded-2xl border border-gray-200/80 focus-within:border-fresh-600 focus-within:bg-white transition">
-          <i data-lucide="search" class="w-4 h-4 text-gray-400 ml-3.5 flex-shrink-0"></i>
-          <input
-            id="mobile-search-input"
-            type="text"
-            placeholder="Search 'Basmati Rice', 'Atta', 'Maggi'..."
-            class="w-full bg-transparent text-[13px] text-[#111827] placeholder-gray-400 px-2.5 py-2.5 focus:outline-none"
-          />
-          <button onclick="clearSearch()" id="mobile-clear-search" class="hidden text-gray-400 hover:text-gray-600 px-1.5" aria-label="Clear search">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-          <div class="h-5 w-px bg-gray-300"></div>
-          <button onclick="triggerVoiceSearch()" class="px-3 py-2 text-fresh-600" aria-label="Voice search">
-            <i data-lucide="mic" class="w-4 h-4"></i>
-          </button>
-        </div>
+      <!-- Search Bar -->
+      <div class="mt-3 relative">
+        <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search 'Basmati Rice', 'Atta', 'Maggi'..." class="w-full bg-[#F5F6F8] border border-gray-200 rounded-2xl pl-11 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#16803C] focus:bg-white" />
+        <button onclick="showToast('Voice search ready! Type to search.')" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#16803C]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+        </button>
       </div>
 
-      <!-- Tablet Nav Links (md to lg) -->
-      <div class="hidden md:flex lg:hidden items-center gap-2 pb-2.5">
-        <button onclick="switchPage('home')" data-nav="home" class="tablet-nav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-fresh-600 bg-fresh-50">Home</button>
-        <button onclick="switchPage('categories')" data-nav="categories" class="tablet-nav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-gray-600 hover:bg-surface">Categories</button>
-        <button onclick="switchPage('orders')" data-nav="orders" class="tablet-nav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-gray-600 hover:bg-surface">Orders</button>
-        <button onclick="switchPage('account')" data-nav="account" class="tablet-nav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-gray-600 hover:bg-surface">Account</button>
-      </div>
-    </div>
-
-    <!-- Trending Search Chips Bar -->
-    <div class="bg-surface/70 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-gray-500 flex-shrink-0 mr-1">
-          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-fresh-600"></i>
-          <span>Trending:</span>
-        </div>
-        <button onclick="applyTrending('Basmati Rice')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Basmati Rice</button>
-        <button onclick="applyTrending('Atta')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Atta</button>
-        <button onclick="applyTrending('Mustard Oil')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Mustard Oil</button>
-        <button onclick="applyTrending('Maggi')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Maggi</button>
-        <button onclick="applyTrending('Tata Salt')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Tata Salt</button>
-        <button onclick="applyTrending('Tea')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Tea</button>
-        <button onclick="applyTrending('Biscuits')" class="text-xs font-medium bg-white border border-gray-200 hover:border-fresh-600 hover:text-fresh-600 text-gray-700 px-3 py-1 rounded-full whitespace-nowrap transition">Biscuits</button>
+      <!-- Trending Chips -->
+      <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+        <span class="text-gray-500 font-medium shrink-0">Trending:</span>
+        <button onclick="quickSearch('Basmati Rice')" class="shrink-0 px-3 py-1 rounded-full border border-gray-200 bg-white hover:border-[#16803C] hover:text-[#16803C]">Basmati Rice</button>
+        <button onclick="quickSearch('Atta')" class="shrink-0 px-3 py-1 rounded-full border border-gray-200 bg-white hover:border-[#16803C] hover:text-[#16803C]">Atta</button>
+        <button onclick="quickSearch('Mustard Oil')" class="shrink-0 px-3 py-1 rounded-full border border-gray-200 bg-white hover:border-[#16803C] hover:text-[#16803C]">Mustard Oil</button>
+        <button onclick="quickSearch('Maggi')" class="shrink-0 px-3 py-1 rounded-full border border-gray-200 bg-white hover:border-[#16803C] hover:text-[#16803C]">Maggi</button>
+        <button onclick="quickSearch('Salt')" class="shrink-0 px-3 py-1 rounded-full border border-gray-200 bg-white hover:border-[#16803C] hover:text-[#16803C]">Tata Salt</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 pb-32 md:pb-12">
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 pt-4">
 
-    <!-- ==================== PAGE 1: HOME ==================== -->
-    <section id="page-home" class="page-section fade-in space-y-8">
-      <!-- Full-Width Responsive Hero Banner Carousel -->
-      <div class="relative">
-        <div class="relative rounded-3xl overflow-hidden h-[210px] sm:h-[280px] lg:h-[340px] shadow-md select-none bg-fresh-800">
-          <img
-            id="hero-img"
-            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80"
-            onerror="this.src='https://placehold.co/1400x500/14532D/FFFFFF?text=Mishra+General+Store'"
-            alt="Fresh Groceries"
-            class="w-full h-full object-cover transition-all duration-500"
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20"></div>
-          <div class="absolute inset-0 p-5 sm:p-8 lg:p-12 flex flex-col justify-between">
-            <div class="max-w-xl">
-              <span id="hero-badge" class="inline-block bg-fresh-600 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
-                UP TO 50% OFF
-              </span>
-              <h2 id="hero-title" class="font-display text-white text-xl sm:text-3xl lg:text-4xl font-extrabold leading-tight mt-3">
-                Everything You Need,<br />Delivered in 15 Mins
-              </h2>
-              <p id="hero-subtitle" class="text-xs sm:text-sm lg:text-base text-gray-200 mt-2">
-                Better Products. Better Life. Fresh stock daily.
-              </p>
-            </div>
-            <div>
-              <button onclick="scrollToProducts()" class="inline-flex items-center gap-2 bg-white hover:bg-fresh-50 text-fresh-800 text-xs sm:text-sm font-extrabold px-5 py-2.5 sm:px-6 sm:py-3 rounded-full shadow-lg transition">
-                <span>Shop Now</span>
-                <span aria-hidden="true">→</span>
-              </button>
+    <!-- HOME TAB -->
+    <section id="tab-home">
+      <!-- Hero Carousel -->
+      <div class="relative rounded-2xl overflow-hidden shadow-md bg-gray-900">
+        <div id="heroSlides" class="relative h-48 sm:h-64">
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-100">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover opacity-55" alt="Fresh Groceries" />
+            <div class="absolute inset-0 p-5 sm:p-8 flex flex-col justify-center items-start text-white">
+              <span class="bg-[#16803C] text-[11px] font-bold px-2.5 py-1 rounded-full uppercase">Up to 50% Off</span>
+              <h2 class="text-xl sm:text-3xl font-extrabold mt-2 leading-tight">Everything You Need,<br>Delivered in 15 Mins</h2>
+              <p class="text-xs sm:text-sm text-gray-200 mt-1">Better Products. Better Life. Fresh stock daily.</p>
+              <button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})" class="mt-3 bg-white text-gray-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-full hover:bg-green-50">Shop Now →</button>
             </div>
           </div>
-
-          <!-- Prev / Next Controls -->
-          <button onclick="prevHeroSlide()" aria-label="Previous slide" class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-gray-800 items-center justify-center shadow transition">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-          </button>
-          <button onclick="nextHeroSlide()" aria-label="Next slide" class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-gray-800 items-center justify-center shadow transition">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </button>
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover opacity-55" alt="Atta and Rice" />
+            <div class="absolute inset-0 p-5 sm:p-8 flex flex-col justify-center items-start text-white">
+              <span class="bg-amber-500 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase">Use Code: MISHRA10</span>
+              <h2 class="text-xl sm:text-3xl font-extrabold mt-2 leading-tight">Extra 10% Off on<br>Monthly Kirana Pack</h2>
+              <p class="text-xs sm:text-sm text-gray-200 mt-1">Free delivery in Janipur on orders above ₹199.</p>
+              <button onclick="selectCategory('Atta & Rice')" class="mt-3 bg-white text-gray-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-full">Explore Staples →</button>
+            </div>
+          </div>
         </div>
-
-        <!-- Pagination Dots -->
-        <div class="flex items-center justify-center gap-2 mt-3">
-          <button onclick="setHeroSlide(0)" class="hero-dot h-2 w-7 rounded-full bg-fresh-600 transition-all" aria-label="Slide 1"></button>
-          <button onclick="setHeroSlide(1)" class="hero-dot h-2 w-2 rounded-full bg-gray-300 transition-all" aria-label="Slide 2"></button>
-          <button onclick="setHeroSlide(2)" class="hero-dot h-2 w-2 rounded-full bg-gray-300 transition-all" aria-label="Slide 3"></button>
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+          <button onclick="setSlide(0)" class="hero-dot w-6 h-1.5 rounded-full bg-[#16803C]"></button>
+          <button onclick="setSlide(1)" class="hero-dot w-2 h-1.5 rounded-full bg-white/60"></button>
         </div>
       </div>
 
-      <!-- Shop by Category Section -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
+      <!-- Categories Strip -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between mb-3">
           <div>
-            <h3 class="font-display text-lg sm:text-xl font-extrabold text-[#111827]">Shop by Category</h3>
-            <p class="text-xs text-gray-500 mt-0.5">Browse fresh daily needs by aisle</p>
+            <h3 class="font-extrabold text-lg">Shop by Category</h3>
+            <p class="text-xs text-gray-500">Browse fresh daily needs by aisle</p>
           </div>
-          <button onclick="switchPage('categories')" class="text-xs sm:text-sm font-bold text-fresh-600 hover:text-fresh-700 inline-flex items-center gap-1">
-            <span>View All</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
+          <button onclick="switchTab('categories')" class="text-xs font-bold text-[#16803C]">View All ›</button>
         </div>
-        <div id="home-categories-grid" class="flex sm:grid sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+        <div id="categoryStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Popular Products Section -->
-      <div id="popular-products-anchor">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+      <!-- Popular Products -->
+      <div id="productsSection" class="mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 id="home-products-heading" class="font-display text-lg sm:text-xl font-extrabold text-[#111827]">Popular Products</h3>
-            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Handpicked daily essentials at best prices</p>
+            <h3 class="font-extrabold text-lg">Popular Products</h3>
+            <p class="text-xs text-gray-500">Handpicked daily essentials at best prices</p>
           </div>
-          <div class="flex items-center gap-2">
-            <label for="sort-select" class="text-xs font-semibold text-gray-500">Sort by:</label>
-            <select id="sort-select" onchange="renderHomeProducts()" class="text-xs sm:text-sm font-semibold bg-surface border border-gray-200 rounded-xl px-3 py-2 text-gray-700 focus:outline-none focus:border-fresh-600">
-              <option value="popular">Popular</option>
-              <option value="low-high">Price: Low to High</option>
-              <option value="high-low">Price: High to Low</option>
+          <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-gray-700">
+            <option value="popular">Sort: Popular</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES TAB -->
+    <section id="tab-categories" class="hidden">
+      <h2 class="text-xl font-extrabold mb-1">All Categories</h2>
+      <p class="text-xs text-gray-500 mb-4">Tap any category to view products</p>
+      <div id="allCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- ORDERS TAB -->
+    <section id="tab-orders" class="hidden">
+      <h2 class="text-xl font-extrabold mb-1">My Orders</h2>
+      <p class="text-xs text-gray-500 mb-4">Track your recent Mishra General Store orders</p>
+      <div id="ordersList" class="space-y-3"></div>
+    </section>
+
+    <!-- ACCOUNT TAB -->
+    <section id="tab-account" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-green-100 text-[#16803C] font-extrabold text-lg flex items-center justify-center">M</div>
+        <div>
+          <h2 class="font-extrabold text-base">Customer Account</h2>
+          <p class="text-xs text-gray-500">Janipur, Sitamarhi, Bihar</p>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <h3 class="font-extrabold text-sm mb-3 flex items-center gap-2 text-gray-800">⚙️ Settings</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between">
+            <span>Order Notifications</span>
+            <input type="checkbox" checked class="w-4 h-4 accent-[#16803C]" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Default Delivery Area</span>
+            <span class="text-xs font-semibold text-[#16803C] bg-green-50 px-2.5 py-1 rounded-lg">Janipur, Sitamarhi</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>App Language</span>
+            <select class="text-xs border rounded-lg px-2 py-1 bg-gray-50">
+              <option>English</option>
+              <option>हिन्दी (Hindi)</option>
             </select>
           </div>
         </div>
-
-        <!-- Responsive Product Grid: 2 cols mobile, 3 cols tablet, 4 cols desktop -->
-        <div id="home-products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
       </div>
-    </section>
 
-    <!-- ==================== PAGE 2: CATEGORIES ==================== -->
-    <section id="page-categories" class="page-section hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#111827]">All Categories</h2>
-          <p class="text-xs sm:text-sm text-gray-500">Select a category to explore fresh stock</p>
+      <!-- Help & Support -->
+      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <h3 class="font-extrabold text-sm mb-3 text-gray-800">❓ Help & Support</h3>
+        <div class="space-y-2 text-xs text-gray-600 mb-3">
+          <p><strong>Delivery Time:</strong> 15–20 minutes within Janipur & nearby areas.</p>
+          <p><strong>Payment Options:</strong> Cash on Delivery (COD) & UPI.</p>
+          <p><strong>Return Policy:</strong> Instant replacement for damaged items at delivery.</p>
         </div>
-        <span id="category-product-count" class="text-xs font-bold bg-fresh-100 text-fresh-700 px-3 py-1 rounded-full w-fit">0 items</span>
-      </div>
-      <div id="categories-filter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      <div id="categories-products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
-    </section>
-
-    <!-- ==================== PAGE 3: ORDERS ==================== -->
-    <section id="page-orders" class="page-section hidden fade-in space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#111827]">Your Orders</h2>
-          <p class="text-xs sm:text-sm text-gray-500">Track live status of your Janipur deliveries</p>
+        <div class="flex flex-wrap gap-2">
+          <a href="tel:+919955686762" class="flex-1 text-center bg-[#16803C] text-white font-bold text-xs py-2.5 rounded-xl">📞 Call Store</a>
+          <a href="mailto:mmvines05@gmail.com" class="flex-1 text-center bg-green-50 text-[#16803C] font-bold text-xs py-2.5 rounded-xl border border-green-200">✉️ Email Support</a>
         </div>
-        <span id="orders-count-badge" class="text-xs font-bold bg-fresh-100 text-fresh-700 px-3 py-1.5 rounded-full">0 Orders</span>
-      </div>
-      <div id="orders-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- ==================== PAGE 4: ACCOUNT ==================== -->
-    <section id="page-account" class="page-section hidden fade-in space-y-6">
-      <div>
-        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#111827]">Account & Store Support</h2>
-        <p class="text-xs sm:text-sm text-gray-500">Manage settings, get help, or access the Owner Dashboard</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Left Column: Store Contact Details + Owner Dashboard Entry -->
-        <div class="space-y-5">
-          <!-- Store Contact Details Card -->
-          <div class="bg-white rounded-3xl p-5 border border-gray-200/80 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-base font-extrabold text-[#111827]">Store Contact Details</h3>
-              <span class="text-[10px] font-bold bg-fresh-100 text-fresh-700 px-2.5 py-1 rounded-full">Open Daily</span>
+      <!-- Store Contact Details -->
+      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <h3 class="font-extrabold text-sm mb-2 text-gray-800">🏪 Store Contact Details</h3>
+        <div class="space-y-1.5 text-xs text-gray-700">
+          <p><strong>Store:</strong> Mishra General Store</p>
+          <p><strong>Address:</strong> Near Indian Bank, Janipur, Sitamarhi, Bihar</p>
+          <p><strong>Phone:</strong> <a href="tel:+919955686762" class="text-[#16803C] font-semibold">+91 9955686762</a></p>
+          <p><strong>Email:</strong> <a href="mailto:mmvines05@gmail.com" class="text-[#16803C] font-semibold">mmvines05@gmail.com</a></p>
+        </div>
+      </div>
+
+      <!-- Owner Dashboard (Strictly Restricted) -->
+      <div class="bg-white rounded-2xl p-4 border-2 border-green-100 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-extrabold text-sm text-[#16803C]">🔐 Owner Dashboard</h3>
+          <span class="text-[10px] font-bold bg-green-50 text-[#16803C] px-2 py-0.5 rounded-full">Admin Only</span>
+        </div>
+
+        <div id="ownerLockBox">
+          <p class="text-xs text-gray-500 mb-2">Enter registered owner email to unlock store management:</p>
+          <div class="flex gap-2">
+            <input id="ownerEmailInput" type="email" placeholder="Enter owner email..." class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#16803C]" />
+            <button onclick="unlockOwner()" class="bg-[#16803C] text-white font-bold text-xs px-4 py-2 rounded-xl">Unlock</button>
+          </div>
+          <p id="ownerError" class="hidden text-xs text-red-600 font-semibold mt-2"></p>
+        </div>
+
+        <div id="ownerPanel" class="hidden space-y-4 mt-3">
+          <div class="flex items-center justify-between bg-green-50 p-2.5 rounded-xl text-xs">
+            <span class="font-bold text-[#16803C]">✅ Verified: mmvines05@gmail.com</span>
+            <button onclick="lockOwner()" class="text-red-600 font-bold">Lock</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="bg-gray-50 p-3 rounded-xl">
+              <p class="text-[11px] text-gray-500">Total Orders</p>
+              <p id="statOrders" class="text-lg font-extrabold text-gray-900">0</p>
             </div>
-            <div class
+            <div class="bg-gray-50 p-3 rounded-xl">
+              <p class="text-[11px] text-gray-500">Total Sales</p>
+              <p id="statSales" class="text-lg font-extrabold text-[#16803C]">₹0</p>
+            </div>
+          </div>
+
+          <!-- Add Product -->
+          <div class="border-t pt-3">
+            <h4 class="font-bold text-xs mb-2">➕ Add New Product</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newProdName" type="text" placeholder="Product Name" class="border rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="newProdWeight" type="text" placeholder="Weight (e.g. 1 kg)" class="border rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="newProdPrice" type="number" placeholder="Price (₹)" class="border rounded-lg px-2.5 py-1.5 text-xs" />
+              <select id="newProdCat" class="border rounded-lg px-2.5 py-1.5 text-xs">
+                <option>Atta & Rice</option>
+                <option>Oil & Masala</option>
+                <option>Snacks</option>
+                <option>Dairy & Bread</option>
+                <option>Beverages</option>
+                <option>Household</option>
+              </select>
+            </div>
+            <button onclick="addNewProduct()" class="mt-2 w-full bg-[#16803C] text-white font-bold text-xs py-2 rounded-xl">Add Product to Store</button>
+          </div>
+
+          <!-- Manage Orders -->
+          <div class="border-t pt-3">
+            <h4 class="font-bold text-xs mb-2">📦 Manage Customer Orders</h4>
+            <div id="ownerOrdersList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div id="floatingCartBar" class="hidden md:hidden fixed bottom-16 left-3 right-3 z-40">
+    <button onclick="openCart()" class="w-full bg-[#16803C] text-white rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">🛒</div>
+        <div class="text-left">
+          <p id="floatCartCount" class="text-[10px] font-bold uppercase tracking-wider opacity-90">0 ITEMS</p>
+          <p id="floatCartTotal" class="text-sm font-extrabold">₹0</p>
+        </div>
+      </div>
+      <span class="font-bold text-sm">View Cart →</span>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 grid grid-cols-4 py-2 text-[11px] font-semibold">
+    <button onclick="switchTab('home')" class="nav-mobile flex flex-col items-center gap-0.5 text-[#16803C]" data-tab="home">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+      <span>Home</span>
+    </button>
+    <button onclick="switchTab('categories')" class="nav-mobile flex flex-col items-center gap-0.5 text-gray-500" data-tab="categories">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span>Categories</span>
+    </button>
+    <button onclick="switchTab('orders')" class="nav-mobile flex flex-col items-center gap-0.5 text-gray-500" data-tab="orders">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stro
